@@ -48,7 +48,8 @@ h1{font-size:clamp(2.6rem,10vw,4rem);color:var(--a);text-align:center;text-shado
 .letter::before{content:"💗";position:absolute;top:-26px;left:50%;transform:translateX(-50%);font-size:2.4rem;animation:beat 1.2s infinite}
 @keyframes beat{15%{transform:translateX(-50%) scale(1.25)}30%{transform:translateX(-50%) scale(1)}45%{transform:translateX(-50%) scale(1.15)}}
 .letter h2{font-size:2.3rem;color:var(--a);text-align:center;margin-bottom:14px}
-.letter p{line-height:1.75;font-size:1.05rem;margin-bottom:12px;min-height:1.75em}
+.letter p{line-height:1.7;font-size:1rem;margin-bottom:14px;min-height:1.7em}
+#s2{justify-content:flex-start;padding-top:80px}
 .sig{text-align:right;font-size:1.7rem!important;color:var(--a)}
 .cur::after{content:"▍";color:var(--a);animation:blink .7s infinite}
 @keyframes blink{50%{opacity:0}}
@@ -145,23 +146,23 @@ h1{font-size:clamp(2.6rem,10vw,4rem);color:var(--a);text-align:center;text-shado
 <script>
 /* ================= EDIT YOUR CONTENT HERE ================= */
 const CFG = {
-  coverTitle: "For Someone Special",
-  coverSub:   "A little something I made for you 🩷",
-  heading:    "Happy Monthsary!",
+  coverTitle: "For My Bebe",
+  coverSub:   "Happy 1st monthsary 🩷",
+  heading:    "Happy 1st Monthsary, Bebe!",
   letter: [
-    "Write your first paragraph here. Tell them what you've been feeling lately.",
-    "Add another paragraph here: a favorite memory, a promise, or a simple thank you.",
-    "One last line before you sign off.",
-    "Love always,"
+    "happy 1st monthsary, bebe! im so happy and thankful that I met you. honestly, i never expected that someone like you would come into my life and become this important to me. im really grateful because you accepted me completely, loved me sincerely, and never made me feel like i was alone. thank you for always being there for me, for listening to me, understanding me, and making me feel that i am loved and appreciated. im thankful for every moment we've shared, even the simple conversations and little things we do for each other. you've given me so many reasons to smile, and im genuinely happy that i have you in my life.",
+    "i know we sometimes have misunderstandings and tampuhan, but I'm happy that we always choose to talk and fix things instead of letting them become bigger. i love that we communicate with each other and that we're willing to listen and understand one another. i hope we'll always stay open and honest about what we feel, even when something is bothering us. i don't want us to ever reach the point where we get tired of each other or stop trying. if we ever have difficult days, i hope we'll remember how much we care about each other and choose to work through things together. let's always be patient, understanding, and willing to communicate, because i believe that we can get through anything as long as we face it together.",
+    "i really want to see you, hug you, and spend more time with you. i want to make more memories with you and have you in my future. i know we'll face challenges along the way, but i hope we can face everything together and never give up on each other. i trust you and the promises you've made to me, and i hope we'll continue choosing each other for a very long time.",
+    "happy 1st monthsary, my bebe, my everything. thank you po for all the love, patience, and happiness you've given me. im excited for more memories and months with you. i love you so much, bebe. mahal na mahal kita!💗"
   ],
-  sign:       "Your Name",
-  startDate:  "",                       // e.g. "2026-01-14" to show a live "together for" timer. Leave "" to hide.
+  sign:       "Sijeyy",                       // optional name under the letter, e.g. "Poochie". Leave "" for none.
+  startDate:  "2026-10-11",                       // e.g. "2026-01-14" to show a live "together for" timer. Leave "" to hide.
   timerLabel: "Together for",
   albumTitle: "Our Memories",
   albumFoot:  "Every photo here makes me smile.",
   photos:     ["photo1.jpg","photo2.jpg","photo3.jpg","photo4.jpg","photo5.jpg","photo6.jpg"],
-  captions:   ["photo1","photo2","photo3","photo4","photo5","photo6"],
-  music:      ""                        // optional, e.g. "song.mp3" (same folder). Leave "" for no music.
+  captions:   ["1st","2nd","3rd","4th","5th","6th"],
+  music:      "song.mp3"                        // optional, e.g. "song.mp3" (same folder). Leave "" for no music.
 };
 /* ========================================================== */
 
@@ -227,9 +228,9 @@ async function typeLetter(){
   const box = $('msg'); box.innerHTML=''; $('toAlbum').style.display='none'; $('skip').style.display='';
   for(const line of CFG.letter){ const p=document.createElement('p'); p.className='cur'; box.appendChild(p);
     for(const ch of line){ if(skipFlag){ p.textContent=line; break; } p.textContent+=ch;
-      await new Promise(r=>setTimeout(r, /[.,!?]/.test(ch)?160:28)); }
+      await new Promise(r=>setTimeout(r, /[.!?]/.test(ch)?110:12)); }
     p.classList.remove('cur'); }
-  const s=document.createElement('p'); s.className='sig script'; s.textContent=CFG.sign+' 💗'; box.appendChild(s);
+  if(CFG.sign){ const s=document.createElement('p'); s.className='sig script'; s.textContent='— '+CFG.sign+' 💗'; box.appendChild(s); }
   burst(innerWidth/2, 120, 10);
   if(CFG.startDate){ $('timer').style.display='block'; clearInterval(tmr); const upd=()=>{ let t=Math.max(0,Math.floor((Date.now()-new Date(CFG.startDate))/1000));
       $('d').textContent=Math.floor(t/86400); $('h').textContent=Math.floor(t%86400/3600); $('m').textContent=Math.floor(t%3600/60); $('s').textContent=t%60; }; upd(); tmr=setInterval(upd,1000); }
